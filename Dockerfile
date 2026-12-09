@@ -1,10 +1,10 @@
 FROM alpine:3.25.0 AS qbittorrent-build
 
-ARG QBITTORRENT_VERSION=5.3.0
-ARG QBITTORRENT_SHA_512=051d49224cd23cc2cf3f97ebb9f8a64f54ed9194ff07c6d2fd9a6ef65fbd5e946172a9f0ad9dea53994fee4d47d2b9122486df80b48df9c044c6739e3e98bef4
+ARG QBITTORRENT_VERSION=5.3.1
+ARG QBITTORRENT_SHA_512=3ec4dd49f6dde900a88f34e1a0f16ae19d38f875a1f7a41446eb47445ea98272f631ab55816b65a9e52488bc262874572d9990ec7512ed5b1caeed5024d1b4a5
 
-ARG LIBTORRENT_VERSION=2.1.2
-ARG LIBTORRENT_SHA_512=b15865340d74b88f52d9509975fe7bac62f1f2917be08be75809e3afa4ab2adbab53743403d9a499c646804b9ab5dcc3c6a78a57913eb74097970f2d931e320d
+ARG LIBTORRENT_VERSION=2.1.3
+ARG LIBTORRENT_SHA_512=1af9ddd15ccde780f4bfebafd8a423ef4813d51d2576c8fceaba6ae95d23d0e5be408ce01b8d9f38b2bec7d8960f18627f69db9a3dc935ba4fd7b04b302b0e9f
 
 ADD https://github.com/qbittorrent/qBittorrent/archive/release-${QBITTORRENT_VERSION}.tar.gz \
     /tmp/qbittorrent.tar.gz
@@ -66,7 +66,7 @@ RUN apk add --no-cache --update \
  && ./ipfilter.sh
 
 
-FROM padhihomelab/alpine-base:3.24.4_0.19.0_0.3
+FROM padhihomelab/alpine-base:3.25.0_0.19.0_0.3
 
 
 COPY --from=qbittorrent-build \
