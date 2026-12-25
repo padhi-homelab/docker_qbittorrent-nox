@@ -1,4 +1,4 @@
-FROM alpine:3.25.0 AS qbittorrent-build
+FROM alpine:3.25.1 AS qbittorrent-build
 
 ARG QBITTORRENT_VERSION=5.3.1
 ARG QBITTORRENT_SHA_512=3ec4dd49f6dde900a88f34e1a0f16ae19d38f875a1f7a41446eb47445ea98272f631ab55816b65a9e52488bc262874572d9990ec7512ed5b1caeed5024d1b4a5
@@ -55,7 +55,7 @@ RUN cd /tmp \
  && cmake --install build
 
 
-FROM alpine:3.25.0 AS ipfilter-build
+FROM alpine:3.25.1 AS ipfilter-build
 
 RUN apk add --no-cache --update \
     bash \
